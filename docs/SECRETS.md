@@ -50,6 +50,18 @@ These names come from the Terraform defaults (`project = <slug>`,
 `GITHUB_TOKEN` is automatic; do not create a registry secret. Make the GHCR
 package public, or configure an image pull secret for the cluster.
 
+## One-shot script
+
+From the `sre-toolbox` repo, once you have the role ARN:
+
+```bash
+AWS_ROLE_ARN="arn:aws:iam::<ACCOUNT_ID>:role/github-actions-sre-deploy" \
+AWS_REGION=us-east-1 \
+./scripts/set_github_config.sh
+```
+
+It sets `AWS_ROLE_ARN` and all per-repo ECS/EKS variables above.
+
 ## Set everything with gh
 
 ```bash

@@ -16,6 +16,7 @@ repos. Each app is a small Go + HTMX service with Docker, Kubernetes, Terraform
 | `scripts/terraform_validate.sh` | Runs `terraform fmt`, `init -backend=false` and `validate` for ECS + EKS roots. |
 | `scripts/bootstrap_repos.sh` | Initialises git, commits and creates/pushes the GitHub repos with `gh`. |
 | `scripts/push_updates.sh` | Commits and pushes local changes to every repo. |
+| `scripts/set_github_config.sh` | Sets `AWS_ROLE_ARN` + all ECS/EKS variables on all 12 repos. |
 | `docs/SECRETS.md` | The exact GitHub secrets/variables to add per repo. |
 | `docs/REPOS.md` | The 12 app repos and their URLs. |
 | `terraform/github-oidc/` | Reusable AWS IAM role + GitHub OIDC provider for keyless deploys. |
@@ -63,6 +64,18 @@ export VISIBILITY=public
 
 GitHub may rate-limit creation after about 10 repos. Re-run the script later; it
 skips repos that already exist.
+
+## Set GitHub secrets/variables
+
+Once you have an AWS OIDC role ARN:
+
+```bash
+export AWS_ROLE_ARN="arn:aws:iam::<ACCOUNT_ID>:role/github-actions-sre-deploy"
+export AWS_REGION=us-east-1
+./scripts/set_github_config.sh
+```
+
+This sets `AWS_ROLE_ARN` plus every ECS/EKS variable for all 12 repos.
 
 ## Deploy
 
