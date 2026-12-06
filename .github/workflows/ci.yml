@@ -1,0 +1,24 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bash syntax
+        run: |
+          for f in scripts/*.sh; do bash -n "$f"; done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python syntax
+        run: python -m py_compile scripts/*.py
+      - uses: hashicorp/setup-terraform@v3
+      - name: Terraform
+        run: |
+          terraform -chdir=terraform/github-oidc fmt -check -recursive
+          terraform -chdir=terraform/github-oidc init -backend=false
+          terraform -chdir=terraform/github-oidc validate
