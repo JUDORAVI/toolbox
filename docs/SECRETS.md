@@ -6,7 +6,7 @@ Add these under **repo → Settings → Secrets and variables → Actions**.
 
 | Name | Required | Value |
 |---|---|---|
-| `AWS_ROLE_ARN` | yes for deploys | `arn:aws:iam::<ACCOUNT_ID>:role/github-actions-sre-deploy` |
+| `AWS_ROLE_ARN` | yes for deploys | `arn:aws:iam::<ACCOUNT_ID>:role/github-actions-deploy` |
 
 The workflow uses GitHub OIDC (`id-token: write`) and assumes this role. No
 long-lived AWS keys are needed. If you must use static keys instead, replace the
@@ -26,18 +26,18 @@ These names come from the Terraform defaults (`project = <slug>`,
 
 | Repo | ECS_CLUSTER | ECS_SERVICE | ECS_TASK_DEFINITION | ECS_CONTAINER_NAME | EKS_CLUSTER_NAME | K8S_NAMESPACE | K8S_DEPLOYMENT |
 |---|---|---|---|---|---|---|---|
-| `sre-slo-forge` | `slo-forge-dev` | `slo-forge-dev` | `slo-forge-dev` | `slo-forge` | `slo-forge-dev` | `slo-forge` | `slo-forge` |
-| `sre-incident-copilot` | `incident-copilot-dev` | `incident-copilot-dev` | `incident-copilot-dev` | `incident-copilot` | `incident-copilot-dev` | `incident-copilot` | `incident-copilot` |
-| `sre-canary-controller` | `canary-controller-dev` | `canary-controller-dev` | `canary-controller-dev` | `canary-controller` | `canary-controller-dev` | `canary-controller` | `canary-controller` |
-| `sre-chaos-lite` | `chaos-lite-dev` | `chaos-lite-dev` | `chaos-lite-dev` | `chaos-lite` | `chaos-lite-dev` | `chaos-lite` | `chaos-lite` |
-| `sre-runbook-runner` | `runbook-runner-dev` | `runbook-runner-dev` | `runbook-runner-dev` | `runbook-runner` | `runbook-runner-dev` | `runbook-runner` | `runbook-runner` |
-| `sre-capacity-oracle` | `capacity-oracle-dev` | `capacity-oracle-dev` | `capacity-oracle-dev` | `capacity-oracle` | `capacity-oracle-dev` | `capacity-oracle` | `capacity-oracle` |
-| `sre-oncall-roulette` | `oncall-roulette-dev` | `oncall-roulette-dev` | `oncall-roulette-dev` | `oncall-roulette` | `oncall-roulette-dev` | `oncall-roulette` | `oncall-roulette` |
-| `sre-drift-sentinel` | `drift-sentinel-dev` | `drift-sentinel-dev` | `drift-sentinel-dev` | `drift-sentinel` | `drift-sentinel-dev` | `drift-sentinel` | `drift-sentinel` |
-| `sre-status-page` | `status-page-dev` | `status-page-dev` | `status-page-dev` | `status-page` | `status-page-dev` | `status-page` | `status-page` |
-| `sre-k8s-cost-radar` | `k8s-cost-radar-dev` | `k8s-cost-radar-dev` | `k8s-cost-radar-dev` | `k8s-cost-radar` | `k8s-cost-radar-dev` | `k8s-cost-radar` | `k8s-cost-radar` |
-| `sre-edge-probe` | `edge-probe-dev` | `edge-probe-dev` | `edge-probe-dev` | `edge-probe` | `edge-probe-dev` | `edge-probe` | `edge-probe` |
-| `sre-deploy-guard` | `deploy-guard-dev` | `deploy-guard-dev` | `deploy-guard-dev` | `deploy-guard` | `deploy-guard-dev` | `deploy-guard` | `deploy-guard` |
+| `slo-forge` | `slo-forge-dev` | `slo-forge-dev` | `slo-forge-dev` | `slo-forge` | `slo-forge-dev` | `slo-forge` | `slo-forge` |
+| `incident-copilot` | `incident-copilot-dev` | `incident-copilot-dev` | `incident-copilot-dev` | `incident-copilot` | `incident-copilot-dev` | `incident-copilot` | `incident-copilot` |
+| `canary-controller` | `canary-controller-dev` | `canary-controller-dev` | `canary-controller-dev` | `canary-controller` | `canary-controller-dev` | `canary-controller` | `canary-controller` |
+| `chaos-lite` | `chaos-lite-dev` | `chaos-lite-dev` | `chaos-lite-dev` | `chaos-lite` | `chaos-lite-dev` | `chaos-lite` | `chaos-lite` |
+| `runbook-runner` | `runbook-runner-dev` | `runbook-runner-dev` | `runbook-runner-dev` | `runbook-runner` | `runbook-runner-dev` | `runbook-runner` | `runbook-runner` |
+| `capacity-oracle` | `capacity-oracle-dev` | `capacity-oracle-dev` | `capacity-oracle-dev` | `capacity-oracle` | `capacity-oracle-dev` | `capacity-oracle` | `capacity-oracle` |
+| `oncall-roulette` | `oncall-roulette-dev` | `oncall-roulette-dev` | `oncall-roulette-dev` | `oncall-roulette` | `oncall-roulette-dev` | `oncall-roulette` | `oncall-roulette` |
+| `drift-sentinel` | `drift-sentinel-dev` | `drift-sentinel-dev` | `drift-sentinel-dev` | `drift-sentinel` | `drift-sentinel-dev` | `drift-sentinel` | `drift-sentinel` |
+| `status-page` | `status-page-dev` | `status-page-dev` | `status-page-dev` | `status-page` | `status-page-dev` | `status-page` | `status-page` |
+| `k8s-cost-radar` | `k8s-cost-radar-dev` | `k8s-cost-radar-dev` | `k8s-cost-radar-dev` | `k8s-cost-radar` | `k8s-cost-radar-dev` | `k8s-cost-radar` | `k8s-cost-radar` |
+| `edge-probe` | `edge-probe-dev` | `edge-probe-dev` | `edge-probe-dev` | `edge-probe` | `edge-probe-dev` | `edge-probe` | `edge-probe` |
+| `deploy-guard` | `deploy-guard-dev` | `deploy-guard-dev` | `deploy-guard-dev` | `deploy-guard` | `deploy-guard-dev` | `deploy-guard` | `deploy-guard` |
 
 ## Optional
 
@@ -52,10 +52,10 @@ package public, or configure an image pull secret for the cluster.
 
 ## One-shot script
 
-From the `sre-toolbox` repo, once you have the role ARN:
+From the `toolbox` repo, once you have the role ARN:
 
 ```bash
-AWS_ROLE_ARN="arn:aws:iam::<ACCOUNT_ID>:role/github-actions-sre-deploy" \
+AWS_ROLE_ARN="arn:aws:iam::<ACCOUNT_ID>:role/github-actions-deploy" \
 AWS_REGION=us-east-1 \
 ./scripts/set_github_config.sh
 ```
@@ -66,9 +66,9 @@ It sets `AWS_ROLE_ARN` and all per-repo ECS/EKS variables above.
 
 ```bash
 OWNER=JUDORAVI
-ROLE="arn:aws:iam::<ACCOUNT_ID>:role/github-actions-sre-deploy"
+ROLE="arn:aws:iam::<ACCOUNT_ID>:role/github-actions-deploy"
 
-for repo in sre-slo-forge sre-incident-copilot sre-canary-controller sre-chaos-lite sre-runbook-runner sre-capacity-oracle sre-oncall-roulette sre-drift-sentinel sre-status-page sre-k8s-cost-radar sre-edge-probe sre-deploy-guard; do
+for repo in slo-forge incident-copilot canary-controller chaos-lite runbook-runner capacity-oracle oncall-roulette drift-sentinel status-page k8s-cost-radar edge-probe deploy-guard; do
   gh secret set AWS_ROLE_ARN --repo "$OWNER/$repo" --body "$ROLE"
   gh variable set AWS_REGION --repo "$OWNER/$repo" --body "us-east-1"
 done
@@ -78,7 +78,7 @@ Then set the per-repo ECS/EKS variables with `gh variable set`. Example for one
 repo:
 
 ```bash
-repo=sre-slo-forge
+repo=slo-forge
 slug=slo-forge
 gh variable set ECS_CLUSTER --repo "$OWNER/$repo" --body "$slug-dev"
 gh variable set ECS_SERVICE --repo "$OWNER/$repo" --body "$slug-dev"

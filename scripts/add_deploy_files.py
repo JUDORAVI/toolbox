@@ -8,7 +8,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import gen  # noqa: E402
 
 BASE = pathlib.Path(os.environ.get(
-    "SRE_REPOS_DIR", str(pathlib.Path.home() / "projects" / "sre-repos")))
+    "SRE_REPOS_DIR", str(pathlib.Path.home() / "projects" / "platform-repos")))
 
 DEPLOY_YML = r'''name: deploy
 
@@ -188,7 +188,7 @@ gh variable set K8S_DEPLOYMENT --repo JUDORAVI/__REPO__ --body "__SLUG__"
      cluster RBAC expects for the mapped IAM principal.
 4. Set `AWS_ROLE_ARN` to the role ARN.
 
-The reusable Terraform for this lives in the `sre-toolbox` repo under
+The reusable Terraform for this lives in the `toolbox` repo under
 `terraform/github-oidc/`.
 
 ## Run a deployment

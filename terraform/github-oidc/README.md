@@ -7,7 +7,7 @@ without long-lived keys.
 cd terraform/github-oidc
 terraform init
 terraform apply -var="github_repo=*"          # shared role for all repos
-# or: terraform apply -var="github_repo=sre-slo-forge"
+# or: terraform apply -var="github_repo=slo-forge"
 ```
 
 Copy the `role_arn` output into the repo secret `AWS_ROLE_ARN`.

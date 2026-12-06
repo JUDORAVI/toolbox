@@ -25,15 +25,15 @@ repos. Each app is a small Go + HTMX service with Docker, Kubernetes, Terraform
 
 See [`docs/REPOS.md`](docs/REPOS.md). Short version:
 
-`sre-slo-forge`, `sre-incident-copilot`, `sre-canary-controller`,
-`sre-chaos-lite`, `sre-runbook-runner`, `sre-capacity-oracle`,
-`sre-oncall-roulette`, `sre-drift-sentinel`, `sre-status-page`,
-`sre-k8s-cost-radar`, `sre-edge-probe`, `sre-deploy-guard`.
+`slo-forge`, `incident-copilot`, `canary-controller`,
+`chaos-lite`, `runbook-runner`, `capacity-oracle`,
+`oncall-roulette`, `drift-sentinel`, `status-page`,
+`k8s-cost-radar`, `edge-probe`, `deploy-guard`.
 
 ## Regenerate
 
 ```bash
-export SRE_REPOS_DIR="$HOME/projects/sre-repos"
+export SRE_REPOS_DIR="$HOME/projects/platform-repos"
 python3 scripts/gen.py
 python3 scripts/add_deploy_files.py
 ```
@@ -70,7 +70,7 @@ skips repos that already exist.
 Once you have an AWS OIDC role ARN:
 
 ```bash
-export AWS_ROLE_ARN="arn:aws:iam::<ACCOUNT_ID>:role/github-actions-sre-deploy"
+export AWS_ROLE_ARN="arn:aws:iam::<ACCOUNT_ID>:role/github-actions-deploy"
 export AWS_REGION=us-east-1
 ./scripts/set_github_config.sh
 ```

@@ -3,7 +3,7 @@ import os
 import pathlib
 import shutil
 
-BASE = pathlib.Path(os.environ.get("SRE_REPOS_DIR", str(pathlib.Path.home() / "projects" / "sre-repos")))
+BASE = pathlib.Path(os.environ.get("SRE_REPOS_DIR", str(pathlib.Path.home() / "projects" / "platform-repos")))
 
 GO_MOD = r'''module __MODULE__
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="${SRE_REPOS_DIR:-$HOME/projects/sre-repos}"
+ROOT="${SRE_REPOS_DIR:-$HOME/projects/platform-repos}"
 MSG="${COMMIT_MSG:-chore: sync generated changes}"
-for d in "$ROOT"/sre-*; do
+for d in "$ROOT"/*; do
   [ -d "$d/.git" ] || continue
   echo "== $(basename "$d") =="
   cd "$d"

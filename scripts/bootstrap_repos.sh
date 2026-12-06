@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="${SRE_REPOS_DIR:-$HOME/projects/sre-repos}"
+ROOT="${SRE_REPOS_DIR:-$HOME/projects/platform-repos}"
 OWNER="${GITHUB_OWNER:-JUDORAVI}"
 VISIBILITY="${VISIBILITY:-public}"
 SLEEP_BETWEEN="${SLEEP_BETWEEN:-3}"
 
-for d in "$ROOT"/sre-*; do
+for d in "$ROOT"/*; do
   [ -f "$d/go.mod" ] || continue
   repo="$(basename "$d")"
   desc="$(sed -n 's/^\*\*\(.*\)\*\*$/\1/p' "$d/README.md" | head -1)"
@@ -18,7 +18,7 @@ for d in "$ROOT"/sre-*; do
   fi
   git add -A
   if ! git diff --cached --quiet; then
-    git commit -q -m "${COMMIT_MSG:-feat: initial ${repo#sre-} service}"
+    git commit -q -m "${COMMIT_MSG:-feat: initial ${repo} service}"
   fi
   if gh repo view "$OWNER/$repo" >/dev/null 2>&1; then
     if ! git remote get-url origin >/dev/null 2>&1; then

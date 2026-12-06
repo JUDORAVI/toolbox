@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Usage:
-#   AWS_ROLE_ARN="arn:aws:iam::<acct>:role/github-actions-sre-deploy" \
+#   AWS_ROLE_ARN="arn:aws:iam::<acct>:role/github-actions-deploy" \
 #   AWS_REGION=us-east-1 ./scripts/set_github_config.sh
 #
 # Requires: gh authenticated with repo scope.
@@ -12,22 +12,22 @@ REGION="${AWS_REGION:-us-east-1}"
 ROLE_ARN="${AWS_ROLE_ARN:?set AWS_ROLE_ARN to the IAM role ARN}"
 
 REPOS=(
-  sre-slo-forge
-  sre-incident-copilot
-  sre-canary-controller
-  sre-chaos-lite
-  sre-runbook-runner
-  sre-capacity-oracle
-  sre-oncall-roulette
-  sre-drift-sentinel
-  sre-status-page
-  sre-k8s-cost-radar
-  sre-edge-probe
-  sre-deploy-guard
+  slo-forge
+  incident-copilot
+  canary-controller
+  chaos-lite
+  runbook-runner
+  capacity-oracle
+  oncall-roulette
+  drift-sentinel
+  status-page
+  k8s-cost-radar
+  edge-probe
+  deploy-guard
 )
 
 for repo in "${REPOS[@]}"; do
-  slug="${repo#sre-}"
+  slug="${repo}"
   echo "== $OWNER/$repo =="
   gh secret set AWS_ROLE_ARN --repo "$OWNER/$repo" --body "$ROLE_ARN"
   gh variable set AWS_REGION --repo "$OWNER/$repo" --body "$REGION"

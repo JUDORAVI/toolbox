@@ -19,7 +19,7 @@ variable "github_repo" {
 variable "role_name" {
   description = "IAM role name used by GitHub Actions"
   type        = string
-  default     = "github-actions-sre-deploy"
+  default     = "github-actions-deploy"
 }
 
 variable "create_oidc_provider" {

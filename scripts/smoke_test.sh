@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="${SRE_REPOS_DIR:-$HOME/projects/sre-repos}"
+ROOT="${SRE_REPOS_DIR:-$HOME/projects/platform-repos}"
 BIN="${SMOKE_BIN_DIR:-$ROOT/.smoke-bin}"
 mkdir -p "$BIN"
 pids=()
@@ -11,7 +11,7 @@ cleanup() {
 trap cleanup EXIT
 
 i=0
-for d in "$ROOT"/sre-*; do
+for d in "$ROOT"/*; do
   [ -f "$d/go.mod" ] || continue
   i=$((i + 1))
   port=$((18100 + i))
